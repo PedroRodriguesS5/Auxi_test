@@ -1,0 +1,333 @@
+{
+  "info": {
+    "_postman_id": "c8e2fddc-d20a-4c73-b9ba-ec7aa0528287",
+    "name": "Rental Contract Pipeline API",
+    "description": "API collection to test the Rental Contract Pipeline flow for Auxiliadora Predial.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Owner",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "if (jsonData && jsonData.id) {",
+              "    pm.globals.set(\"ownerId\", jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Maria Silva\",\n  \"email\": \"maria.silva@owner.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/owners",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "owners"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Client/Tenant",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "if (jsonData && jsonData.id) {",
+              "    pm.globals.set(\"clientId\", jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana Oliveira\",\n  \"email\": \"ana.oliveira@tenant.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/clients",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "clients"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Property",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "if (jsonData && jsonData.id) {",
+              "    pm.globals.set(\"propertyId\", jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ownerId\": \"{{ownerId}}\",\n  \"code\": \"AP1010\",\n  \"address\": \"Av. Paulista, 1010 - Bela Vista\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/properties",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "properties"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Proposal",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "if (jsonData && jsonData.id) {",
+              "    pm.globals.set(\"proposalId\", jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"propertyId\": \"{{propertyId}}\",\n  \"clientId\": \"{{clientId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/proposals",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "proposals"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transition to Credit Analysis (ANALISE_CREDITO)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ANALISE_CREDITO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/proposals/{{proposalId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "proposals",
+            "{{proposalId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transition to Contract Issued (CONTRATO_EMITIDO)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CONTRATO_EMITIDO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/proposals/{{proposalId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "proposals",
+            "{{proposalId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transition to Signed (ASSINADO)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ASSINADO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/proposals/{{proposalId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "proposals",
+            "{{proposalId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transition to Active (ATIVO)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ATIVO\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/proposals/{{proposalId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "proposals",
+            "{{proposalId}}",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Proposal Audit History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/proposals/{{proposalId}}/history",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "proposals",
+            "{{proposalId}}",
+            "history"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
